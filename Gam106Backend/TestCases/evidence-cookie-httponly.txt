@@ -1,0 +1,31 @@
+﻿
+### POST /api/auth/login
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 04 Dec 2026 16:23:34 GMT
+Server: Kestrel
+Set-Cookie: gam106_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjIiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJUZWFjaGVyIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvbmFtZSI6IlRy4bqnbiBUaOG7iyBCIiwiY29kZSI6IkdWMDAyIiwiZXhwIjoxNzk2NDQ0NjE1LCJpc3MiOiJHYW0xMDZCYWNrZW5kIiwiYXVkIjoiR2FtMTA2Q2xpZW50In0.-jfXgdaAVVsZYaK1wolYFWE38acVpHc5kV2hie_9naM; expires=Sat, 05 Dec 2026 04:23:35 GMT; path=/; samesite=lax; httponly
+Transfer-Encoding: chunked
+
+{"message":"─É─âng nhß║¡p th├ánh c├┤ng","user":{"id":2,"code":"GV002","fullName":"Trß║ºn Thß╗ï B","role":"Teacher"}}
+STATUS:200
+
+### GET /api/teacher/classes
+[{"id":3,"code":"LOP03","name":"Backend Game 03","studentCount":3}]
+STATUS:200
+
+### GET /api/teacher/classes/1/students
+{"message":"Kh├┤ng t├¼m thß║Ñy lß╗¢p"}
+STATUS:404
+
+### PUT /api/teacher/students/1
+{"message":"Kh├┤ng t├¼m thß║Ñy sinh vi├¬n"}
+STATUS:404
+
+### POST /api/teacher/classes
+{"message":"M├ú lß╗¢p ─æ├ú tß╗ôn tß║íi"}
+STATUS:400
+
+### DELETE /api/teacher/classes/3
+{"message":"Lß╗¢p c├▓n sinh vi├¬n, kh├┤ng thß╗â x├│a"}
+STATUS:400
