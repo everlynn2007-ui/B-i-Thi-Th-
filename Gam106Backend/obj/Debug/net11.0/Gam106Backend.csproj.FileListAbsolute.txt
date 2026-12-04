@@ -58,3 +58,4 @@ C:\Users\ADMIN\Desktop\Bài Thi Thử\Gam106Backend\obj\Debug\net11.0\refint\Gam
 C:\Users\ADMIN\Desktop\Bài Thi Thử\Gam106Backend\obj\Debug\net11.0\Gam106Backend.pdb
 C:\Users\ADMIN\Desktop\Bài Thi Thử\Gam106Backend\obj\Debug\net11.0\Gam106Backend.genruntimeconfig.cache
 C:\Users\ADMIN\Desktop\Bài Thi Thử\Gam106Backend\obj\Debug\net11.0\ref\Gam106Backend.dll
+C:\Users\ADMIN\Desktop\Bài Thi Thử\Gam106Backend\obj\Debug\net11.0\Gam106Backend.sourcelink.json

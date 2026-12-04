@@ -5,15 +5,19 @@ namespace Gam106Backend.Data;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
-    public DbSet<Teacher> Teachers => Set<Teacher>();
-    public DbSet<Classroom> Classrooms => Set<Classroom>();
-    public DbSet<Student> Students => Set<Student>();
+    public DbSet<Teacher> Teacher => Set<Teacher>();
+    public DbSet<Classroom> Class => Set<Classroom>();
+    public DbSet<Student> Student => Set<Student>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Teacher>().HasIndex(t => t.Code).IsUnique();
-        modelBuilder.Entity<Classroom>().HasIndex(c => c.Code).IsUnique();
-        modelBuilder.Entity<Student>().HasIndex(s => s.Code).IsUnique();
+        modelBuilder.Entity<Teacher>().HasKey(t => t.TeacherId);
+        modelBuilder.Entity<Classroom>().HasKey(c => c.ClassId);
+        modelBuilder.Entity<Student>().HasKey(s => s.StudentId);
+
+        modelBuilder.Entity<Teacher>().HasIndex(t => t.MSGV).IsUnique();
+        modelBuilder.Entity<Classroom>().HasIndex(c => c.ClassCode).IsUnique();
+        modelBuilder.Entity<Student>().HasIndex(s => s.MSSV).IsUnique();
 
         modelBuilder.Entity<Classroom>()
             .HasOne(c => c.Teacher)
@@ -24,7 +28,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<Student>()
             .HasOne(s => s.Classroom)
             .WithMany(c => c.Students)
-            .HasForeignKey(s => s.ClassroomId)
+            .HasForeignKey(s => s.ClassId)
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

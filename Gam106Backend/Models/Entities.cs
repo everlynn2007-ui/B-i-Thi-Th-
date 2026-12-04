@@ -1,20 +1,22 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Gam106Backend.Models;
 
 public class Teacher
 {
-    public int Id { get; set; }
-    public string Code { get; set; } = "";
-    public string FullName { get; set; } = "";
-    public string Email { get; set; } = "";
-    public string PasswordHash { get; set; } = "";
+    public int TeacherId { get; set; }
+    [MaxLength(10)] public string MSGV { get; set; } = "";
+    [MaxLength(100)] public string FullName { get; set; } = "";
+    [MaxLength(100)] public string Email { get; set; } = "";
+    [MaxLength(255)] public string PasswordHash { get; set; } = "";
     public List<Classroom> Classes { get; set; } = [];
 }
 
 public class Classroom
 {
-    public int Id { get; set; }
-    public string Code { get; set; } = "";
-    public string Name { get; set; } = "";
+    public int ClassId { get; set; }
+    [MaxLength(20)] public string ClassCode { get; set; } = "";
+    [MaxLength(100)] public string ClassName { get; set; } = "";
     public int TeacherId { get; set; }
     public Teacher Teacher { get; set; } = null!;
     public List<Student> Students { get; set; } = [];
@@ -22,12 +24,12 @@ public class Classroom
 
 public class Student
 {
-    public int Id { get; set; }
-    public string Code { get; set; } = "";
-    public string FullName { get; set; } = "";
+    public int StudentId { get; set; }
+    [MaxLength(10)] public string MSSV { get; set; } = "";
+    [MaxLength(100)] public string FullName { get; set; } = "";
     public DateOnly DateOfBirth { get; set; }
-    public string Email { get; set; } = "";
-    public string PasswordHash { get; set; } = "";
-    public int ClassroomId { get; set; }
+    [MaxLength(100)] public string Email { get; set; } = "";
+    [MaxLength(255)] public string PasswordHash { get; set; } = "";
+    public int ClassId { get; set; }
     public Classroom Classroom { get; set; } = null!;
 }

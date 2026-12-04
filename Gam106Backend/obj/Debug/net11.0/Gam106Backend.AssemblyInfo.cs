@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Gam106Backend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+851361161435ab7681b11954ac24c10f5dbbe00c")]
 [assembly: System.Reflection.AssemblyProductAttribute("Gam106Backend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Gam106Backend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

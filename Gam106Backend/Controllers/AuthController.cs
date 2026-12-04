@@ -13,18 +13,18 @@ public class AuthController(AppDbContext db, TokenService tokens) : ApiControlle
     [HttpPost("login")]
     public async Task<IActionResult> Login(LoginRequest request)
     {
-        var teacher = await db.Teachers.SingleOrDefaultAsync(t => t.Code == request.Code);
+        var teacher = await db.Teacher.SingleOrDefaultAsync(t => t.MSGV == request.Code);
         if (teacher is not null)
         {
             if (!PasswordHasher.Verify(request.Password, teacher.PasswordHash)) return Unauthorized(new { message = "Sai tài khoản hoặc mật khẩu" });
-            return SignIn(tokens.Create(teacher), teacher.Id, teacher.Code, teacher.FullName, "Teacher");
+            return SignIn(tokens.Create(teacher), teacher.TeacherId, teacher.MSGV, teacher.FullName, "Teacher");
         }
 
-        var student = await db.Students.SingleOrDefaultAsync(s => s.Code == request.Code);
+        var student = await db.Student.SingleOrDefaultAsync(s => s.MSSV == request.Code);
         if (student is not null)
         {
             if (!PasswordHasher.Verify(request.Password, student.PasswordHash)) return Unauthorized(new { message = "Sai tài khoản hoặc mật khẩu" });
-            return SignIn(tokens.Create(student), student.Id, student.Code, student.FullName, "Student");
+            return SignIn(tokens.Create(student), student.StudentId, student.MSSV, student.FullName, "Student");
         }
 
         return Unauthorized(new { message = "Sai tài khoản hoặc mật khẩu" });
@@ -56,22 +56,22 @@ public class AuthController(AppDbContext db, TokenService tokens) : ApiControlle
     {
         if (CurrentRole == "Teacher")
         {
-            var teacher = await db.Teachers.FindAsync(CurrentId);
+            var teacher = await db.Teacher.FindAsync(CurrentId);
             if (teacher is null) return Unauthorized();
-            return Ok(new { id = teacher.Id, code = teacher.Code, fullName = teacher.FullName, email = teacher.Email, role = "Teacher" });
+            return Ok(new { id = teacher.TeacherId, code = teacher.MSGV, fullName = teacher.FullName, email = teacher.Email, role = "Teacher" });
         }
 
-        var student = await db.Students.Include(s => s.Classroom).FirstOrDefaultAsync(s => s.Id == CurrentId);
+        var student = await db.Student.Include(s => s.Classroom).FirstOrDefaultAsync(s => s.StudentId == CurrentId);
         if (student is null) return Unauthorized();
         return Ok(new
         {
-            id = student.Id,
-            code = student.Code,
+            id = student.StudentId,
+            code = student.MSSV,
             fullName = student.FullName,
             dateOfBirth = student.DateOfBirth,
             email = student.Email,
             role = "Student",
-            className = student.Classroom.Name
+            className = student.Classroom.ClassName
         });
     }
 
@@ -80,14 +80,14 @@ public class AuthController(AppDbContext db, TokenService tokens) : ApiControlle
     {
         if (CurrentRole == "Teacher")
         {
-            var teacher = await db.Teachers.FindAsync(CurrentId);
+            var teacher = await db.Teacher.FindAsync(CurrentId);
             if (teacher is null) return Unauthorized();
             if (!PasswordHasher.Verify(request.CurrentPassword, teacher.PasswordHash)) return BadRequest(new { message = "Mật khẩu hiện tại không đúng" });
             teacher.PasswordHash = PasswordHasher.Hash(request.NewPassword);
         }
         else
         {
-            var student = await db.Students.FindAsync(CurrentId);
+            var student = await db.Student.FindAsync(CurrentId);
             if (student is null) return Unauthorized();
             if (!PasswordHasher.Verify(request.CurrentPassword, student.PasswordHash)) return BadRequest(new { message = "Mật khẩu hiện tại không đúng" });
             student.PasswordHash = PasswordHasher.Hash(request.NewPassword);

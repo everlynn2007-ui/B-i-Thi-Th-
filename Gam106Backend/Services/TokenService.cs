@@ -10,9 +10,9 @@ public class TokenService(IConfiguration config)
 {
     public const string CookieName = "gam106_token";
 
-    public string Create(Teacher teacher) => Create(teacher.Id, "Teacher", teacher.Code, teacher.FullName);
+    public string Create(Teacher teacher) => Create(teacher.TeacherId, "Teacher", teacher.MSGV, teacher.FullName);
 
-    public string Create(Student student) => Create(student.Id, "Student", student.Code, student.FullName);
+    public string Create(Student student) => Create(student.StudentId, "Student", student.MSSV, student.FullName);
 
     private string Create(int id, string role, string code, string fullName)
     {
